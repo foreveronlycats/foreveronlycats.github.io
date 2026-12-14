@@ -1,0 +1,49 @@
+
+:root{--bg:#070d17;--cyan:#22d3ee;--teal:#5eead4;--dim:#7f93a8;--text:#c9d8e8;--line:rgba(34,211,238,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.7 "Cascadia Mono","Consolas",ui-monospace,monospace}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(7,13,23,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+header.site b{letter-spacing:2px;color:#e8f4ff;font-size:13px;display:flex;align-items:center;gap:8px}
+header.site .logo{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid rgba(94,234,212,.45)}
+header.site nav a{margin-left:16px;font-size:12px;letter-spacing:1px;color:var(--cyan)}
+.hero{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:26px;letter-spacing:1px;color:#e8f4ff;line-height:1.35}
+.hero p{color:var(--dim);margin-top:12px;max-width:720px}
+.dugme{display:inline-block;margin-top:20px;padding:10px 18px;border:1px solid var(--line);color:var(--cyan);font-size:12px;letter-spacing:2px}
+.dugme:hover{background:rgba(34,211,238,.1);text-decoration:none}
+h2{font-size:13px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin:36px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.kart{border:1px solid var(--line);background:#0a121d;display:block;position:relative}
+.kart img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.kart span{display:block;padding:8px;font-size:11px;line-height:1.4;color:var(--text)}
+.kart:hover{border-color:var(--cyan)}
+.rozet{position:absolute;top:6px;left:6px;font-style:normal;font-size:9px;letter-spacing:1px;padding:2px 6px;
+  background:rgba(4,10,18,.82);border:1px solid var(--line);color:var(--dim);text-transform:uppercase}
+.kart.yayin .rozet{background:var(--teal);border-color:var(--teal);color:#04121a}
+.kart.sitede .rozet{background:rgba(34,211,238,.16);border-color:rgba(34,211,238,.6);color:var(--cyan)}
+.kart:not(.yayin):not(.sitede) img{filter:grayscale(.6) brightness(.72)}
+.kart:not(.yayin):not(.sitede):hover img{filter:grayscale(.2) brightness(.92)}
+.durum{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:2px;padding:3px 9px;border:1px solid var(--line);color:var(--dim);text-transform:uppercase}
+.durum.yayin{background:var(--teal);border-color:var(--teal);color:#04121a}
+.durum.sitede{background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.6);color:var(--cyan)}
+.tekil{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:28px;padding:28px 0}
+.tekil video,.tekil img{width:100%;border:1px solid var(--line);background:#000}
+.meta{color:var(--dim);font-size:12px;line-height:1.9}
+dl{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;font-size:13px;margin-top:16px}
+dt{color:var(--dim)}
+footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:12px;margin-top:48px}
+@media(max-width:640px){
+  .tekil{grid-template-columns:1fr}
+  .hero{padding:34px 0 26px}
+  .hero h1{font-size:21px}
+  .wrap{padding:0 16px}
+  header.site .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 0}
+  header.site b{font-size:11px;letter-spacing:1px}
+  header.site nav{display:flex;gap:14px}
+  header.site nav a{margin-left:0;font-size:11px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+}

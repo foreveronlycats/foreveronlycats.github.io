@@ -3,7 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>FOREVER::ONLY::CATS — video küresi</title>
+<title>Forever Only Cats — video küresi</title>
+<meta name="description" content="Yapay zekâ ile üretilmiş 272 kısa kedi videosunun poster küresi; sitede oynatılabilen klipler renkli görünür, kareye dokununca video açılır.">
+<link rel="canonical" href="https://foreveronlycats.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forever Only Cats — video küresi">
+<meta property="og:description" content="Yapay zekâ ile üretilmiş kısa kedi videoları: kürede oynatılabilen klipler renkli, hazırlananlar gri.">
+<meta property="og:url" content="https://foreveronlycats.github.io/">
+<meta property="og:site_name" content="Forever Only Cats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#070d17">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://foreveronlycats.github.io/p/banyoda-kuru-kuvet.jpg">
+<meta property="og:image:alt" content="Forever Only Cats — kedi videosu küresi">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="854">
+<meta name="twitter:image" content="https://foreveronlycats.github.io/p/banyoda-kuru-kuvet.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Forever Only Cats", "url": "https://foreveronlycats.github.io/", "inLanguage": "tr", "potentialAction": {"@type": "SearchAction", "target": "https://foreveronlycats.github.io/videolar.html?q={q}", "query-input": "required name=q"}}, {"@context": "https://schema.org", "@type": "Organization", "name": "Forever Only Cats", "url": "https://foreveronlycats.github.io/", "logo": {"@type": "ImageObject", "url": "https://foreveronlycats.github.io/logo.png"}, "sameAs": ["https://github.com/foreveronlycats/foreveronlycats.github.io"]}]</script>
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root{ --bg:#070d17; --cyan:#22d3ee; --teal:#5eead4; --dim:#3b556e; --text:#c9d8e8; --line:rgba(34,211,238,0.25); }
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -25,14 +44,30 @@
   .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); animation:blink 1.6s infinite; }
   @keyframes blink{ 0%,100%{opacity:1} 50%{opacity:0.25} }
   #brand{ top:22px; left:22px; background:none; border:none; backdrop-filter:none; }
-  #brand .t{ color:#e8f4ff; font-size:15px; letter-spacing:3px; text-shadow:0 0 14px rgba(34,211,238,0.55); }
+  #brand .t{ color:#e8f4ff; font-size:15px; letter-spacing:3px; text-shadow:0 0 14px rgba(34,211,238,0.55);
+    display:flex; align-items:center; gap:8px; }
+  #brand .logo{ width:22px; height:22px; border-radius:50%; object-fit:cover; border:1px solid rgba(94,234,212,0.45); }
   #brand .s{ color:var(--dim); font-size:10px; margin-top:3px; letter-spacing:1px; }
+  #brand .s b{ color:var(--teal); font-weight:normal; }
+  #menu{ position:fixed; z-index:11; top:96px; left:22px; display:flex; flex-direction:column; gap:2px; }
+  #menu a{ color:var(--cyan); text-decoration:none; font-size:11px; letter-spacing:2px; padding:6px 0 6px 10px;
+    border-left:2px solid rgba(34,211,238,0.22); transition:color .15s, border-color .15s; }
+  #menu a:hover{ color:#e8f4ff; border-left-color:var(--teal); }
+  #menu a[aria-current=page]{ color:#e8f4ff; border-left-color:var(--teal); background:rgba(34,211,238,0.06); }
+  .gizli{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  #noscript{ position:fixed; z-index:20; inset:auto 0 40% 0; text-align:center; color:var(--text); font-size:12px; }
   #perf{ top:22px; right:22px; background:none; border:none; text-align:right; color:var(--dim); font-size:10px; line-height:1.7; }
   #perf b{ color:var(--teal); font-weight:normal; }
+  #perf #suzgec{ margin-top:9px; font-family:inherit; font-size:9px; letter-spacing:1.5px; cursor:pointer;
+    padding:5px 9px; color:var(--cyan); background:rgba(34,211,238,0.08);
+    border:1px solid rgba(34,211,238,0.35); }
+  #perf #suzgec[aria-pressed=true]{ background:var(--cyan); color:#031018; }
   #ayar{ bottom:22px; left:22px; width:250px; }
   #ayar label{ display:flex; justify-content:space-between; margin:5px 0 2px; color:var(--dim); }
   #ayar input[type=range]{ width:100%; accent-color:#22d3ee; }
-  #hint{ position:fixed; z-index:10; bottom:22px; left:50%; transform:translateX(-50%); color:var(--dim); font-size:11px; letter-spacing:2px; }
+  #hint{ position:fixed; z-index:10; bottom:22px; left:50%; transform:translateX(-50%); color:var(--dim); font-size:11px; letter-spacing:2px;
+    padding:6px 12px; background:rgba(4,8,14,0.66); border:1px solid rgba(34,211,238,0.18);
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
   #secim{ position:fixed; z-index:12; top:0; right:0; height:100%; width:380px; max-width:92vw; display:none;
     background:rgba(4,8,14,0.94); border-left:1px solid var(--line); backdrop-filter:blur(10px);
     padding:18px; overflow-y:auto; }
@@ -53,11 +88,17 @@
 
   @media (max-width: 720px), (pointer: coarse){
     html,body{ height:100dvh; }
-    #brand{ top:calc(12px + env(safe-area-inset-top)); left:12px; }
-    #brand .t{ font-size:12px; letter-spacing:2px; }
-    #brand .s{ font-size:9px; }
-    #perf{ top:calc(12px + env(safe-area-inset-top)); right:12px; font-size:9px; line-height:1.5; }
+    #brand{ top:calc(10px + env(safe-area-inset-top)); left:12px; }
+    #brand .t{ font-size:11px; letter-spacing:1.5px; gap:6px; }
+    #brand .logo{ width:18px; height:18px; }
+    #brand .s{ display:none; }
+    #menu{ top:calc(34px + env(safe-area-inset-top)); left:12px; flex-direction:row; gap:14px; }
+    #menu a{ font-size:10px; letter-spacing:1.5px; padding:3px 0; border-left:none;
+      border-bottom:2px solid rgba(34,211,238,0.22); }
+    #menu a[aria-current=page]{ border-bottom-color:var(--teal); background:none; }
+    #perf{ top:calc(10px + env(safe-area-inset-top)); right:12px; font-size:9px; line-height:1.4; }
     #perf div:first-child{ display:none; }
+    #perf #suzgec{ margin-top:6px; font-size:8px; padding:4px 7px; letter-spacing:1px; }
     #hint{ bottom:calc(12px + env(safe-area-inset-bottom)); font-size:9px; letter-spacing:1px;
       max-width:80vw; text-align:center; line-height:1.5; }
     #hoverAd{ display:none; }
@@ -72,19 +113,27 @@
 </style>
 </head>
 <body>
+<h1 class="gizli">Forever Only Cats — yapay zekâ ile üretilmiş kedi videoları küresi</h1>
+<noscript><div id="noscript">Küre için JavaScript gerekir. Tüm klipler: <a href="/videolar.html">videolar</a></div></noscript>
 <canvas id="stage"></canvas>
 <div class="fx-scanlines"></div><div class="fx-vignette"></div>
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 
 <div id="brand" class="panel">
-  <div class="t">◤ FOREVER::ONLY::CATS</div>
-  <div class="s">video küresi · <span id="adet">0</span> klip · poster atlası</div>
+  <div class="t"><img class="logo" src="logo.png" alt="Forever Only Cats">◤ FOREVER::ONLY::CATS</div>
+  <div class="s">video küresi · <span id="adet">0</span> klip · <b><span id="yayinAdet">0</span> oynatılabilir</b></div>
 </div>
+
+<nav id="menu">
+  <a href="/" aria-current="page">KÜRE</a>
+  <a href="/videolar.html">VİDEOLAR</a>
+</nav>
 
 <div id="perf" class="panel">
   <div>FPS <b id="fps">--</b></div>
   <div>KARE <b id="kare">0</b></div>
   <div>ATLAS <b id="atlas">0</b></div>
+  <button id="suzgec" type="button" aria-pressed="false">YALNIZ YAYINDA</button>
 </div>
 
 <div id="ayar" class="panel">
@@ -99,7 +148,7 @@
 
 <button id="ayarAc" type="button">AYAR</button>
 
-<div id="hint"><span id="hintMasa">sürükle · döndür &nbsp;|&nbsp; tekerlek · yaklaş &nbsp;|&nbsp; kareye tıkla · videoyu aç</span><span id="hintMobil" hidden>sürükle · döndür &nbsp;|&nbsp; kareye dokun · videoyu aç</span><span id="hoverAd"></span></div>
+<div id="hint"><span id="hintMasa">sürükle · döndür &nbsp;|&nbsp; tekerlek · yaklaş &nbsp;|&nbsp; renkli kare · oynatılabilir &nbsp;|&nbsp; kareye tıkla</span><span id="hintMobil" hidden>sürükle · döndür &nbsp;|&nbsp; renkli kare · oynatılabilir &nbsp;|&nbsp; kareye dokun</span><span id="hoverAd"></span></div>
 
 <div id="secim">
   <div class="kapat" id="kapat">✕</div>
@@ -111,7 +160,10 @@
 </div>
 
 <script src="galeri-verisi.js"></script>
-<script src="atlas-gomulu.js"></script>
+<script>
+  /* gömülü atlas yalnız dosyadan (file://) açılışta gerekir; ağdan açılışta 856 KB boşuna inmesin */
+  if (location.protocol === 'file:') document.write('<script src="atlas-gomulu.js"><\/script>');
+</script>
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -127,8 +179,11 @@ const $ = id => document.getElementById(id);
 const RADIUS = 1.8;
 const mobil = matchMedia('(pointer: coarse)').matches || innerWidth < 720;
 
-const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: !mobil, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+/* GPU bütçesi: 2x piksel oranı 4 kat parça (fragment) demek; 1,75 üstü örnekleme
+   gözle ayırt edilmiyor. MSAA yalnızca 1x ekranlarda açılır. */
+const dpr = Math.min(devicePixelRatio || 1, mobil ? 2 : 1.75);
+const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: !mobil && dpr < 1.5, powerPreference: 'high-performance' });
+renderer.setPixelRatio(dpr);
 renderer.setSize(innerWidth, innerHeight);
 renderer.setClearColor(0x070d17, 1);
 renderer.toneMapping = THREE.NoToneMapping;
@@ -151,11 +206,11 @@ function sigdir() {
   camera.fov = dikey ? 70 : 50;
   camera.updateProjectionMatrix();
   /* küre siluetinin yarıçapı teğet noktasından: tan = R / sqrt(z² - R²) */
-  const pay = 0.82;
+  const pay = dikey ? 0.74 : 0.78;
   const t = Math.tan((camera.fov / 2) * Math.PI / 180) * Math.min(1, sonAspect) * pay;
   const gerekli = RADIUS * Math.sqrt(1 + t * t) / t;
   controls.maxDistance = Math.max(7, gerekli * 1.3);
-  if (dikey) camera.position.setLength(gerekli);
+  camera.position.setLength(gerekli);
   controls.update();
 }
 sigdir();
@@ -173,7 +228,7 @@ for (let i = 0; i < V.atlas_sayisi; i++) {
   const t = yukleyici.load(kaynak, undefined, undefined, () => { $('atlas').textContent = 'yüklenemedi'; });
   t.colorSpace = THREE.SRGBColorSpace;
   t.flipY = false;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   atlases.push(t);
 }
 $('atlas').textContent = V.atlas_sayisi;
@@ -183,10 +238,12 @@ const vertexShader = /* glsl */`
   attribute vec2 aOffset;
   attribute vec2 aDuv;
   attribute vec4 aRand;
+  attribute float aYayin;
   uniform float uSize;
   varying vec2 vUv2;
   varying vec2 vQuad;
   varying float vSeed;
+  varying float vYayin;
   void main(){
     vec2 q = position.xy;
     vec4 mv = modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
@@ -198,6 +255,7 @@ const vertexShader = /* glsl */`
     vUv2 = aOffset + uv * aDuv;
     vQuad = uv;
     vSeed = aRand.x * 30.0;
+    vYayin = aYayin;
   }`;
 
 const fragmentShader = /* glsl */`
@@ -207,17 +265,22 @@ const fragmentShader = /* glsl */`
   varying vec2 vUv2;
   varying vec2 vQuad;
   varying float vSeed;
+  varying float vYayin;
   void main(){
     vec3 tex = texture2D(uMap, vUv2).rgb;
     float flick = 0.94 + 0.06 * sin(uTime * 1.4 + vSeed);
-    vec3 c = tex * flick * uParlaklik;
+    float lum = dot(tex, vec3(0.299, 0.587, 0.114));
+    vec3 temel = mix(vec3(lum) * 0.62, tex * 1.06, vYayin);
+    vec3 c = temel * flick * uParlaklik * mix(0.72, 1.0, vYayin);
     c = pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
     float kenar = smoothstep(0.0, 0.07, min(min(vQuad.x, 1.0 - vQuad.x), min(vQuad.y, 1.0 - vQuad.y)));
-    gl_FragColor = vec4(c, 0.62 + 0.38 * kenar);
+    gl_FragColor = vec4(c, (0.62 + 0.38 * kenar) * mix(0.78, 1.0, vYayin));
   }`;
 
 const kure = { mezolar: [], gorunumler: new Map() };
 const uParlaklik = { value: 1.28 };
+let sonSadeceYayin = false;
+const yayinSayisi = V.videolar.filter(v => v.site_url).length;
 
 function fibSphere(i, n) {
   const y = 1 - (i / (n - 1)) * 2;
@@ -226,37 +289,50 @@ function fibSphere(i, n) {
   return new THREE.Vector3(Math.cos(phi) * r, y, Math.sin(phi) * r).multiplyScalar(RADIUS);
 }
 
-function kur(siklik, boyut) {
+function kur(siklik, boyut, sadeceYayin) {
+  if (sadeceYayin === undefined) sadeceYayin = sonSadeceYayin;
+  sonSadeceYayin = sadeceYayin;
   for (const m of kure.mezolar) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
   kure.mezolar = []; kure.gorunumler.clear();
 
-  const toplam = V.videolar.length * siklik;
+  let kullan = V.videolar.map((v, idx) => ({ v, idx }));
+  if (sadeceYayin) {
+    const yalniz = kullan.filter(o => o.v.site_url);
+    if (yalniz.length) kullan = yalniz;
+  }
+  const hedef = (mobil ? 540 : 816) * siklik / 3;
+  const tekrar = Math.max(1, Math.ceil(hedef / Math.max(1, kullan.length * siklik)));
+  const toplam = kullan.length * siklik * tekrar;
   const uSize = { value: boyut };
   const uTime = { value: 0 };
 
   for (let a = 0; a < V.atlas_sayisi; a++) {
     const secili = [];
-    V.videolar.forEach((v, idx) => { if (v.atlas === a) secili.push(idx); });
-    const n = Math.max(1, Math.round(toplam * secili.length / V.videolar.length));
+    kullan.forEach((o, i2) => { if (o.v.atlas === a) secili.push(i2); });
+    if (!secili.length) continue;
+    const n = Math.max(1, Math.round(toplam * secili.length / kullan.length));
     const aOffset = new Float32Array(Math.ceil(n) * 2);
     const aDuv = new Float32Array(Math.ceil(n) * 2);
     const aRand = new Float32Array(Math.ceil(n) * 4);
+    const aYayin = new Float32Array(Math.ceil(n));
     const harita = [];
 
     for (let i = 0; i < n; i++) {
-      const idx = secili[i % secili.length];
-      const v = V.videolar[idx];
+      const oge = kullan[secili[i % secili.length]];
+      const v = oge.v;
       aOffset[i * 2] = v.u0; aOffset[i * 2 + 1] = v.v0;
       aDuv[i * 2] = v.du; aDuv[i * 2 + 1] = v.dv;
       aRand[i * 4] = Math.random(); aRand[i * 4 + 1] = Math.random();
       aRand[i * 4 + 2] = Math.random(); aRand[i * 4 + 3] = Math.random();
-      harita.push(idx);
+      aYayin[i] = v.site_url ? 1 : 0;
+      harita.push(oge.idx);
     }
 
     const geo = new THREE.PlaneGeometry(1, 1);
     geo.setAttribute('aOffset', new THREE.InstancedBufferAttribute(aOffset, 2));
     geo.setAttribute('aDuv', new THREE.InstancedBufferAttribute(aDuv, 2));
     geo.setAttribute('aRand', new THREE.InstancedBufferAttribute(aRand, 4));
+    geo.setAttribute('aYayin', new THREE.InstancedBufferAttribute(aYayin, 1));
 
     const mat = new THREE.ShaderMaterial({
       uniforms: { uMap: { value: atlases[a] }, uSize: uSize, uTime: uTime, uParlaklik: uParlaklik },
@@ -290,6 +366,15 @@ if (mobil) {
   $('hintMasa').hidden = true; $('hintMobil').hidden = false;
 }
 kur(mobil ? 2 : 3, mobil ? 0.22 : 0.19);
+$('yayinAdet').textContent = yayinSayisi;
+$('suzgec').textContent = 'YALNIZ OYNATILABİLİR · ' + yayinSayisi;
+$('suzgec').addEventListener('click', () => {
+  sonSadeceYayin = !sonSadeceYayin;
+  $('suzgec').setAttribute('aria-pressed', sonSadeceYayin ? 'true' : 'false');
+  $('suzgec').textContent = sonSadeceYayin ? 'TÜM KLİPLER' : 'YALNIZ OYNATILABİLİR · ' + yayinSayisi;
+  kur(+$('siklik').value, kure.uSize ? kure.uSize.value : 0.19);
+});
+if (new URLSearchParams(location.search).get('yayin') === '1') $('suzgec').click();
 $('ayarAc').addEventListener('click', () => $('ayar').classList.toggle('acik'));
 
 /* tıklama */
@@ -315,10 +400,10 @@ $('stage').addEventListener('pointerup', e => {
 function sec(v) {
   $('secim').classList.add('acik');
   $('sAd').textContent = v.dosya;
-  const kaynak = v.url || v.yol || '';
+  const kaynak = v.site_url || '';
   $('sMeta').innerHTML =
     'üretim: ' + v.uretim + '<br>boyut: ' + v.boyut_mb + ' MB<br>sıra: ' + v.sira + ' / ' + V.toplam_video +
-    '<br>durum: ' + (v.url ? 'yayında' : 'hazırlanıyor');
+    '<br>durum: ' + (v.yayin ? '<b style="color:#5eead4">YAYINDA</b>' : (v.site_url ? '<b style="color:#22d3ee">SİTEDE</b>' : '<span style="color:#fbbf24">hazırlanıyor</span>'));
   const oyn = $('oynatici');
   if (kaynak) {
     oyn.src = kaynak;
@@ -367,7 +452,7 @@ $('stage').addEventListener('pointermove', e => {
     const veri = kure.gorunumler.get(kesisim.object.uuid);
     const idx = veri.harita[kesisim.instanceId];
     const v = idx !== undefined ? V.videolar[idx] : null;
-    $('hoverAd').textContent = v ? '  ›  ' + v.dosya.replace('-muzikli.mp4', '') : '';
+    $('hoverAd').textContent = v ? '  ›  ' + v.dosya.replace('-muzikli.mp4', '') + (v.yayin ? '  ·  YAYINDA' : (v.site_url ? '  ·  SİTEDE' : '  ·  hazırlanıyor')) : '';
     $('stage').style.cursor = 'pointer';
   } else {
     $('hoverAd').textContent = '';
@@ -392,20 +477,37 @@ $('siklik').addEventListener('input', e => {
   kur(s, kure.uSize ? kure.uSize.value : 0.19);
 });
 
-/* dongu */
-let kare = 0, sonFps = performance.now();
+/* dongu — kare butcesi: etkilesimde 60 fps, bosta 30 fps, sekme arkada durur */
+const AZAMI_FPS = 60, BOSTA_FPS = 30, BOSTA_MS = 2500;
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (azHareket) controls.autoRotate = false;
+
+let kare = 0, sonFps = performance.now(), sonKare = 0, sonEtkilesim = performance.now();
 const saat = new THREE.Clock();
-function tick() {
+for (const olay of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) {
+  addEventListener(olay, () => { sonEtkilesim = performance.now(); }, { passive: true });
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { saat.getDelta(); sonEtkilesim = performance.now(); }
+});
+
+function tick(zaman) {
   requestAnimationFrame(tick);
+  if (document.hidden) return;
+  if (azHareket && sonKare) return;
+  const bosta = zaman - sonEtkilesim > BOSTA_MS;
+  const aralik = 1000 / (bosta ? BOSTA_FPS : AZAMI_FPS);
+  if (zaman - sonKare < aralik - 0.6) return;
+  sonKare = zaman;
   const dt = Math.min(saat.getDelta(), 0.05);
   for (const m of kure.mezolar) if (m.userData.uTime) m.userData.uTime.value += dt;
   controls.update();
   renderer.render(scene, camera);
   kare++;
   const simdi = performance.now();
-  if (simdi - sonFps > 1000) { $('fps').textContent = kare; kare = 0; sonFps = simdi; }
+  if (simdi - sonFps > 1000) { $('fps').textContent = azHareket ? 'statik' : kare; kare = 0; sonFps = simdi; }
 }
-tick();
+requestAnimationFrame(tick);
 
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;

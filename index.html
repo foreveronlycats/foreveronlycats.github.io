@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FOREVER::ONLY::CATS — video küresi</title>
+<style>
+  :root{ --bg:#070d17; --cyan:#22d3ee; --teal:#5eead4; --dim:#3b556e; --text:#c9d8e8; --line:rgba(34,211,238,0.25); }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:100%; height:100%; overflow:hidden; background:var(--bg); }
+  body{ font-family:"Cascadia Mono","Consolas","Courier New",ui-monospace,monospace; color:var(--text); }
+  canvas#stage{ position:fixed; inset:0; display:block; cursor:pointer; }
+  .fx-scanlines{ position:fixed; inset:0; pointer-events:none; z-index:5;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px); }
+  .fx-vignette{ position:fixed; inset:0; pointer-events:none; z-index:6;
+    background:radial-gradient(ellipse at center, transparent 50%, rgba(0,3,8,0.38) 100%); }
+  .corner{ position:fixed; width:22px; height:22px; z-index:7; pointer-events:none; border:2px solid rgba(34,211,238,0.35); }
+  .corner.tl{ top:10px; left:10px; border-right:none; border-bottom:none; }
+  .corner.tr{ top:10px; right:10px; border-left:none; border-bottom:none; }
+  .corner.bl{ bottom:10px; left:10px; border-right:none; border-top:none; }
+  .corner.br{ bottom:10px; right:10px; border-left:none; border-top:none; }
+  .panel{ position:fixed; z-index:10; background:rgba(6,12,20,0.6); border:1px solid var(--line);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:10px 12px; font-size:11px; }
+  .ph{ display:flex; align-items:center; gap:7px; margin-bottom:7px; color:var(--cyan); font-size:10px; letter-spacing:2px; text-transform:uppercase; }
+  .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); animation:blink 1.6s infinite; }
+  @keyframes blink{ 0%,100%{opacity:1} 50%{opacity:0.25} }
+  #brand{ top:22px; left:22px; background:none; border:none; backdrop-filter:none; }
+  #brand .t{ color:#e8f4ff; font-size:15px; letter-spacing:3px; text-shadow:0 0 14px rgba(34,211,238,0.55); }
+  #brand .s{ color:var(--dim); font-size:10px; margin-top:3px; letter-spacing:1px; }
+  #perf{ top:22px; right:22px; background:none; border:none; text-align:right; color:var(--dim); font-size:10px; line-height:1.7; }
+  #perf b{ color:var(--teal); font-weight:normal; }
+  #ayar{ bottom:22px; left:22px; width:250px; }
+  #ayar label{ display:flex; justify-content:space-between; margin:5px 0 2px; color:var(--dim); }
+  #ayar input[type=range]{ width:100%; accent-color:#22d3ee; }
+  #hint{ position:fixed; z-index:10; bottom:22px; left:50%; transform:translateX(-50%); color:var(--dim); font-size:11px; letter-spacing:2px; }
+  #secim{ position:fixed; z-index:12; top:0; right:0; height:100%; width:380px; max-width:92vw; display:none;
+    background:rgba(4,8,14,0.94); border-left:1px solid var(--line); backdrop-filter:blur(10px);
+    padding:18px; overflow-y:auto; }
+  #secim.acik{ display:block; }
+  #secim .kapat{ position:absolute; top:10px; right:12px; cursor:pointer; color:var(--cyan); font-size:16px; }
+  #secim video{ width:100%; background:#000; border:1px solid var(--line); aspect-ratio:9/16; object-fit:contain; }
+  #secim h2{ font-size:12px; letter-spacing:1px; color:#e8f4ff; margin:12px 0 4px; word-break:break-all; }
+  #secim .meta{ color:var(--dim); font-size:10px; line-height:1.8; }
+  #secim .link{ display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px dashed rgba(34,211,238,0.15); font-size:11px; }
+  #secim .link .p{ color:var(--cyan); letter-spacing:1px; }
+  #secim .link .v{ color:var(--dim); text-align:right; }
+  #secim .link a{ color:var(--teal); text-decoration:none; }
+  #secim .yok{ color:#fbbf24; font-size:10px; margin-top:10px; line-height:1.6; }
+  #ayarAc{ display:none; position:fixed; z-index:11; bottom:12px; right:12px; align-items:center; gap:6px;
+    padding:9px 13px; font-family:inherit; font-size:10px; letter-spacing:2px; color:var(--cyan);
+    background:rgba(6,12,20,0.72); border:1px solid var(--line); cursor:pointer;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+
+  @media (max-width: 720px), (pointer: coarse){
+    html,body{ height:100dvh; }
+    #brand{ top:calc(12px + env(safe-area-inset-top)); left:12px; }
+    #brand .t{ font-size:12px; letter-spacing:2px; }
+    #brand .s{ font-size:9px; }
+    #perf{ top:calc(12px + env(safe-area-inset-top)); right:12px; font-size:9px; line-height:1.5; }
+    #perf div:first-child{ display:none; }
+    #hint{ bottom:calc(12px + env(safe-area-inset-bottom)); font-size:9px; letter-spacing:1px;
+      max-width:80vw; text-align:center; line-height:1.5; }
+    #hoverAd{ display:none; }
+    #ayar{ display:none; bottom:calc(56px + env(safe-area-inset-bottom)); left:12px; right:12px; width:auto; }
+    #ayar.acik{ display:block; }
+    #ayarAc{ display:flex; bottom:calc(12px + env(safe-area-inset-bottom)); }
+    #secim{ width:100%; max-width:100%; border-left:none; padding:calc(58px + env(safe-area-inset-top)) 16px 24px; }
+    #secim .kapat{ width:40px; height:40px; line-height:40px; text-align:center; top:calc(8px + env(safe-area-inset-top));
+      right:8px; font-size:20px; }
+    #secim video{ max-height:48vh; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="fx-scanlines"></div><div class="fx-vignette"></div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+<div id="brand" class="panel">
+  <div class="t">◤ FOREVER::ONLY::CATS</div>
+  <div class="s">video küresi · <span id="adet">0</span> klip · poster atlası</div>
+</div>
+
+<div id="perf" class="panel">
+  <div>FPS <b id="fps">--</b></div>
+  <div>KARE <b id="kare">0</b></div>
+  <div>ATLAS <b id="atlas">0</b></div>
+</div>
+
+<div id="ayar" class="panel">
+  <div class="ph"><span class="dot"></span>ayar</div>
+  <label>boyut <span id="boyutV">0.19</span></label>
+  <input id="boyut" type="range" min="6" max="34" value="19">
+  <label>sıklık <span id="siklikV">3</span></label>
+  <input id="siklik" type="range" min="1" max="6" value="3">
+  <label>parlaklık <span id="parlaklikV">1.28</span></label>
+  <input id="parlaklik" type="range" min="60" max="260" value="128">
+</div>
+
+<button id="ayarAc" type="button">AYAR</button>
+
+<div id="hint"><span id="hintMasa">sürükle · döndür &nbsp;|&nbsp; tekerlek · yaklaş &nbsp;|&nbsp; kareye tıkla · videoyu aç</span><span id="hintMobil" hidden>sürükle · döndür &nbsp;|&nbsp; kareye dokun · videoyu aç</span><span id="hoverAd"></span></div>
+
+<div id="secim">
+  <div class="kapat" id="kapat">✕</div>
+  <video id="oynatici" controls playsinline preload="none"></video>
+  <h2 id="sAd">—</h2>
+  <div class="meta" id="sMeta"></div>
+  <div id="sLinkler" style="margin-top:14px"></div>
+  <div class="yok" id="sYok"></div>
+</div>
+
+<script src="galeri-verisi.js"></script>
+<script src="atlas-gomulu.js"></script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const V = window.VERI;
+const $ = id => document.getElementById(id);
+const RADIUS = 1.8;
+const mobil = matchMedia('(pointer: coarse)').matches || innerWidth < 720;
+
+const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: !mobil, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x070d17, 1);
+renderer.toneMapping = THREE.NoToneMapping;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070d17, 0.045);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 4.6);
+
+const controls = new OrbitControls(camera, $('stage'));
+controls.enableDamping = true; controls.dampingFactor = 0.07;
+controls.enablePan = false; controls.autoRotate = true; controls.autoRotateSpeed = 0.5;
+controls.minDistance = 1.6; controls.maxDistance = 7;
+
+/* küreyi ekrana sığdır: dikey ekranda yatay kırpılmayı önler */
+let sonAspect = innerWidth / innerHeight;
+function sigdir() {
+  sonAspect = innerWidth / innerHeight;
+  const dikey = sonAspect < 1;
+  camera.fov = dikey ? 70 : 50;
+  camera.updateProjectionMatrix();
+  /* küre siluetinin yarıçapı teğet noktasından: tan = R / sqrt(z² - R²) */
+  const pay = 0.82;
+  const t = Math.tan((camera.fov / 2) * Math.PI / 180) * Math.min(1, sonAspect) * pay;
+  const gerekli = RADIUS * Math.sqrt(1 + t * t) / t;
+  controls.maxDistance = Math.max(7, gerekli * 1.3);
+  if (dikey) camera.position.setLength(gerekli);
+  controls.update();
+}
+sigdir();
+requestAnimationFrame(sigdir);
+addEventListener('orientationchange', () => setTimeout(sigdir, 150));
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', () => { if ((innerWidth / innerHeight < 1) !== (sonAspect < 1)) sigdir(); });
+}
+
+const yukleyici = new THREE.TextureLoader();
+const gomulu = window.ATLAS_GOMULU || [];
+const atlases = [];
+for (let i = 0; i < V.atlas_sayisi; i++) {
+  const kaynak = location.protocol === 'file:' && gomulu[i] ? gomulu[i] : 'atlas-' + i + '.jpg';
+  const t = yukleyici.load(kaynak, undefined, undefined, () => { $('atlas').textContent = 'yüklenemedi'; });
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.flipY = false;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  atlases.push(t);
+}
+$('atlas').textContent = V.atlas_sayisi;
+$('adet').textContent = V.videolar.length;
+
+const vertexShader = /* glsl */`
+  attribute vec2 aOffset;
+  attribute vec2 aDuv;
+  attribute vec4 aRand;
+  uniform float uSize;
+  varying vec2 vUv2;
+  varying vec2 vQuad;
+  varying float vSeed;
+  void main(){
+    vec2 q = position.xy;
+    vec4 mv = modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+    float ang = aRand.y * 6.2831;
+    float cs = cos(ang), sn = sin(ang);
+    vec2 r = vec2(q.x * cs - q.y * sn, q.x * sn + q.y * cs);
+    mv.xy += r * uSize * (0.8 + 0.4 * aRand.z);
+    gl_Position = projectionMatrix * mv;
+    vUv2 = aOffset + uv * aDuv;
+    vQuad = uv;
+    vSeed = aRand.x * 30.0;
+  }`;
+
+const fragmentShader = /* glsl */`
+  uniform sampler2D uMap;
+  uniform float uTime;
+  uniform float uParlaklik;
+  varying vec2 vUv2;
+  varying vec2 vQuad;
+  varying float vSeed;
+  void main(){
+    vec3 tex = texture2D(uMap, vUv2).rgb;
+    float flick = 0.94 + 0.06 * sin(uTime * 1.4 + vSeed);
+    vec3 c = tex * flick * uParlaklik;
+    c = pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+    float kenar = smoothstep(0.0, 0.07, min(min(vQuad.x, 1.0 - vQuad.x), min(vQuad.y, 1.0 - vQuad.y)));
+    gl_FragColor = vec4(c, 0.62 + 0.38 * kenar);
+  }`;
+
+const kure = { mezolar: [], gorunumler: new Map() };
+const uParlaklik = { value: 1.28 };
+
+function fibSphere(i, n) {
+  const y = 1 - (i / (n - 1)) * 2;
+  const r = Math.sqrt(Math.max(0, 1 - y * y));
+  const phi = i * 2.399963;
+  return new THREE.Vector3(Math.cos(phi) * r, y, Math.sin(phi) * r).multiplyScalar(RADIUS);
+}
+
+function kur(siklik, boyut) {
+  for (const m of kure.mezolar) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
+  kure.mezolar = []; kure.gorunumler.clear();
+
+  const toplam = V.videolar.length * siklik;
+  const uSize = { value: boyut };
+  const uTime = { value: 0 };
+
+  for (let a = 0; a < V.atlas_sayisi; a++) {
+    const secili = [];
+    V.videolar.forEach((v, idx) => { if (v.atlas === a) secili.push(idx); });
+    const n = Math.max(1, Math.round(toplam * secili.length / V.videolar.length));
+    const aOffset = new Float32Array(Math.ceil(n) * 2);
+    const aDuv = new Float32Array(Math.ceil(n) * 2);
+    const aRand = new Float32Array(Math.ceil(n) * 4);
+    const harita = [];
+
+    for (let i = 0; i < n; i++) {
+      const idx = secili[i % secili.length];
+      const v = V.videolar[idx];
+      aOffset[i * 2] = v.u0; aOffset[i * 2 + 1] = v.v0;
+      aDuv[i * 2] = v.du; aDuv[i * 2 + 1] = v.dv;
+      aRand[i * 4] = Math.random(); aRand[i * 4 + 1] = Math.random();
+      aRand[i * 4 + 2] = Math.random(); aRand[i * 4 + 3] = Math.random();
+      harita.push(idx);
+    }
+
+    const geo = new THREE.PlaneGeometry(1, 1);
+    geo.setAttribute('aOffset', new THREE.InstancedBufferAttribute(aOffset, 2));
+    geo.setAttribute('aDuv', new THREE.InstancedBufferAttribute(aDuv, 2));
+    geo.setAttribute('aRand', new THREE.InstancedBufferAttribute(aRand, 4));
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uMap: { value: atlases[a] }, uSize: uSize, uTime: uTime, uParlaklik: uParlaklik },
+      vertexShader, fragmentShader, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    });
+
+    const mesh = new THREE.InstancedMesh(geo, mat, Math.ceil(n));
+    mesh.frustumCulled = false;
+    const konumlar = [];
+    for (let i = 0; i < n; i++) {
+      const p = fibSphere(i, n);
+      konumlar.push(p);
+      const m4 = new THREE.Matrix4().makeTranslation(p.x, p.y, p.z);
+      mesh.setMatrixAt(i, m4);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.userData = { harita, konumlar };
+    scene.add(mesh);
+    kure.mezolar.push(mesh);
+    kure.gorunumler.set(mesh.uuid, { harita, konumlar });
+    mesh.userData.uTime = uTime;
+  }
+  kure.uTime = uTime;
+  kure.uSize = uSize;
+  $('kare').textContent = Math.ceil(toplam);
+}
+
+if (mobil) {
+  $('boyut').value = 22; $('boyutV').textContent = '0.22';
+  $('siklik').value = 2; $('siklikV').textContent = '2';
+  $('hintMasa').hidden = true; $('hintMobil').hidden = false;
+}
+kur(mobil ? 2 : 3, mobil ? 0.22 : 0.19);
+$('ayarAc').addEventListener('click', () => $('ayar').classList.toggle('acik'));
+
+/* tıklama */
+const ray = new THREE.Raycaster();
+const isaretci = new THREE.Vector2();
+let baslangic = null;
+$('stage').addEventListener('pointerdown', e => { baslangic = { x: e.clientX, y: e.clientY }; });
+$('stage').addEventListener('pointerup', e => {
+  if (!baslangic) return;
+  const mesafe = Math.hypot(e.clientX - baslangic.x, e.clientY - baslangic.y);
+  baslangic = null;
+  if (mesafe > 6) return;
+  isaretci.x = (e.clientX / innerWidth) * 2 - 1;
+  isaretci.y = -(e.clientY / innerHeight) * 2 + 1;
+  ray.setFromCamera(isaretci, camera);
+  const kesisim = ray.intersectObjects(kure.mezolar, false)[0];
+  if (!kesisim || kesisim.instanceId === undefined) return;
+  const veri = kure.gorunumler.get(kesisim.object.uuid);
+  const idx = veri.harita[kesisim.instanceId];
+  if (idx !== undefined) sec(V.videolar[idx]);
+});
+
+function sec(v) {
+  $('secim').classList.add('acik');
+  $('sAd').textContent = v.dosya;
+  const kaynak = v.url || v.yol || '';
+  $('sMeta').innerHTML =
+    'üretim: ' + v.uretim + '<br>boyut: ' + v.boyut_mb + ' MB<br>sıra: ' + v.sira + ' / ' + V.toplam_video +
+    '<br>durum: ' + (v.url ? 'yayında' : 'hazırlanıyor');
+  const oyn = $('oynatici');
+  if (kaynak) {
+    oyn.src = kaynak;
+    oyn.play().catch(() => {});
+  } else {
+    oyn.removeAttribute('src');
+    oyn.load();
+  }
+  const linkler = $('sLinkler');
+  linkler.innerHTML = '';
+  const platformlar = [['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['threads', 'Threads']];
+  for (const [anahtar, ad] of platformlar) {
+    const url = (v.baglantilar || {})[anahtar];
+    const satir = document.createElement('div');
+    satir.className = 'link';
+    satir.innerHTML = '<span class="p">' + ad + '</span><span class="v">' +
+      (url ? '<a href="' + url + '" target="_blank" rel="noopener">aç</a>' : 'yayınlanmadı') + '</span>';
+    linkler.appendChild(satir);
+  }
+  $('sYok').textContent = 'Bağlantılar paylaşım yapıldıkça kuyruk dosyasına yazılır; şu an bu klip için kayıt yok.';
+}
+
+$('oynatici').addEventListener('error', () => {
+  if ($('oynatici').getAttribute('src')) {
+    $('sYok').textContent = 'Video şu an oynatılamıyor: dosya adresi hazır değil ya da tarayıcı isteği engelledi.';
+  }
+});
+$('kapat').addEventListener('click', () => {
+  $('secim').classList.remove('acik');
+  const oyn = $('oynatici');
+  oyn.pause(); oyn.removeAttribute('src'); oyn.load();
+});
+
+let sonHover = 0;
+$('stage').addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  if (e.buttons) return;
+  const simdi = performance.now();
+  if (simdi - sonHover < 60) return;
+  sonHover = simdi;
+  isaretci.x = (e.clientX / innerWidth) * 2 - 1;
+  isaretci.y = -(e.clientY / innerHeight) * 2 + 1;
+  ray.setFromCamera(isaretci, camera);
+  const kesisim = ray.intersectObjects(kure.mezolar, false)[0];
+  if (kesisim && kesisim.instanceId !== undefined) {
+    const veri = kure.gorunumler.get(kesisim.object.uuid);
+    const idx = veri.harita[kesisim.instanceId];
+    const v = idx !== undefined ? V.videolar[idx] : null;
+    $('hoverAd').textContent = v ? '  ›  ' + v.dosya.replace('-muzikli.mp4', '') : '';
+    $('stage').style.cursor = 'pointer';
+  } else {
+    $('hoverAd').textContent = '';
+    $('stage').style.cursor = 'crosshair';
+  }
+});
+
+/* ayar */
+$('boyut').addEventListener('input', e => {
+  const d = +e.target.value / 100;
+  $('boyutV').textContent = d.toFixed(2);
+  kure.uSize.value = d;
+});
+$('parlaklik').addEventListener('input', e => {
+  const p = +e.target.value / 100;
+  $('parlaklikV').textContent = p.toFixed(2);
+  uParlaklik.value = p;
+});
+$('siklik').addEventListener('input', e => {
+  const s = +e.target.value;
+  $('siklikV').textContent = s;
+  kur(s, kure.uSize ? kure.uSize.value : 0.19);
+});
+
+/* dongu */
+let kare = 0, sonFps = performance.now();
+const saat = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(saat.getDelta(), 0.05);
+  for (const m of kure.mezolar) if (m.userData.uTime) m.userData.uTime.value += dt;
+  controls.update();
+  renderer.render(scene, camera);
+  kare++;
+  const simdi = performance.now();
+  if (simdi - sonFps > 1000) { $('fps').textContent = kare; kare = 0; sonFps = simdi; }
+}
+tick();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  if ((innerWidth / innerHeight < 1) !== (sonAspect < 1)) sigdir();
+});
+</script>
+</body>
+</html>

@@ -20,9 +20,11 @@
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1920">
 <meta name="twitter:image" content="https://foreveronlycats.github.io/p/banyoda-kuru-kuvet.jpg">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Forever Only Cats", "url": "https://foreveronlycats.github.io/", "inLanguage": "tr", "potentialAction": {"@type": "SearchAction", "target": "https://foreveronlycats.github.io/videolar.html?q={q}", "query-input": "required name=q"}}, {"@context": "https://schema.org", "@type": "Organization", "name": "Forever Only Cats", "url": "https://foreveronlycats.github.io/", "logo": {"@type": "ImageObject", "url": "https://foreveronlycats.github.io/logo.png"}, "sameAs": ["https://github.com/foreveronlycats/foreveronlycats.github.io"]}]</script>
-<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Forever Only Cats", "url": "https://foreveronlycats.github.io/", "inLanguage": "tr", "potentialAction": {"@type": "SearchAction", "target": "https://foreveronlycats.github.io/videolar.html?q={q}", "query-input": "required name=q"}}, {"@context": "https://schema.org", "@type": "Organization", "name": "Forever Only Cats", "url": "https://foreveronlycats.github.io/", "logo": {"@type": "ImageObject", "url": "https://foreveronlycats.github.io/logo.png"}, "sameAs": ["https://www.tiktok.com/@forever.only.cats", "https://www.youtube.com/@Forever.OnlyCats", "https://www.threads.com/@forever.only.cats", "https://www.facebook.com/1342566552269543", "https://www.instagram.com/forever.only.cats/", "https://www.pinterest.com/onlyforevercats/", "https://foreveronlycats.github.io/", "https://github.com/foreveronlycats/foreveronlycats.github.io"]}]</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <style>
   :root{ --bg:#070d17; --cyan:#22d3ee; --teal:#5eead4; --dim:#3b556e; --text:#c9d8e8; --line:rgba(34,211,238,0.25); }
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -414,7 +416,8 @@ function sec(v) {
   }
   const linkler = $('sLinkler');
   linkler.innerHTML = '';
-  const platformlar = [['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['threads', 'Threads']];
+  const platformlar = [['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['threads', 'Threads'],
+    ['facebook', 'Facebook'], ['instagram', 'Instagram']];
   for (const [anahtar, ad] of platformlar) {
     const url = (v.baglantilar || {})[anahtar];
     const satir = document.createElement('div');

@@ -401,7 +401,7 @@ $('stage').addEventListener('pointerup', e => {
 
 function sec(v) {
   $('secim').classList.add('acik');
-  $('sAd').textContent = v.dosya;
+  $('sAd').textContent = v.ad || v.dosya;
   const kaynak = v.site_url || '';
   $('sMeta').innerHTML =
     'üretim: ' + v.uretim + '<br>boyut: ' + v.boyut_mb + ' MB<br>sıra: ' + v.sira + ' / ' + V.toplam_video +
@@ -455,7 +455,7 @@ $('stage').addEventListener('pointermove', e => {
     const veri = kure.gorunumler.get(kesisim.object.uuid);
     const idx = veri.harita[kesisim.instanceId];
     const v = idx !== undefined ? V.videolar[idx] : null;
-    $('hoverAd').textContent = v ? '  ›  ' + v.dosya.replace('-muzikli.mp4', '') + (v.yayin ? '  ·  YAYINDA' : (v.site_url ? '  ·  SİTEDE' : '  ·  hazırlanıyor')) : '';
+    $('hoverAd').textContent = v ? '  ›  ' + (v.ad || v.dosya.replace('-muzikli.mp4', '')) + (v.yayin ? '  ·  YAYINDA' : (v.site_url ? '  ·  SİTEDE' : '  ·  hazırlanıyor')) : '';
     $('stage').style.cursor = 'pointer';
   } else {
     $('hoverAd').textContent = '';

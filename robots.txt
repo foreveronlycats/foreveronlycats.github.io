@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /kesfet.html
 
 Sitemap: https://foreveronlycats.github.io/sitemap.xml
